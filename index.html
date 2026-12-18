@@ -32,6 +32,7 @@
   </header>
 
   <main id="main">
+    <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-intro">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Adrin Studio · Motocross Series 01</p>
@@ -122,6 +123,7 @@
       </div>
     </section>
 
+    <!-- ============================== MARQUEE ============================== -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
@@ -143,6 +145,7 @@
       </div>
     </div>
 
+    <!-- ============================== LINEUP ============================== -->
     <section class="section lineup" id="bikes" aria-labelledby="bikes-title">
       <div class="section-head">
         <div>
@@ -215,6 +218,7 @@
       </div>
     </section>
 
+    <!-- ============================== SPECS ============================== -->
     <section class="section specs" id="specs" aria-labelledby="specs-title">
       <div class="section-head">
         <div>
@@ -288,6 +292,7 @@
       <p class="spec-note">Approximate figures from manufacturer specifications and published tests. Power outputs are estimates and change with model year, fuel, weather and dyno. The 3D bikes are stylised illustrations, not engineering drawings.</p>
     </section>
 
+    <!-- ============================== GALLERY ============================== -->
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="section-head">
         <div>
@@ -343,6 +348,7 @@
       </div>
     </section>
 
+    <!-- ============================== STUDIO ============================== -->
     <section class="section studio" id="studio" aria-labelledby="studio-title">
       <div class="studio-panel reveal">
         <div class="studio-main">
@@ -388,7 +394,12 @@
     <p class="noscript-note">JavaScript is off. The spec cards, lineup and gallery text still work. Turn JavaScript on to see the 3D bikes.</p>
   </noscript>
 
-  <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';this.onerror=null;"></script>
+  <script src="vendor/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.137.0/build/three.min.js"><\/script>');
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
