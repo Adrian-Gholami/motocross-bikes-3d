@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrin Studio — Dirt. Air. Glory. | Motocross in 3D</title>
+  <meta name="description" content="A cinematic 3D motocross experience by Adrin Studio. Inspect three 250cc four-stroke machines — Yamaha YZ250F, KTM 250 SX-F and Kawasaki KX250 — on a dark dirt track.">
+  <meta name="theme-color" content="#060607">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060607'/%3E%3Cpath d='M18 14h28l8 36H8z' fill='%23ff3b30'/%3E%3Cpath d='M32 20l8 20h-5l-1.4-4h-6.2L26 40h-5zm0 8l-1.9 5h3.8z' fill='%23fff'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Adrin Studio — Dirt. Air. Glory.">
+  <meta property="og:description" content="Three 250cc four-stroke motocross machines on one dark, dust-soaked stage. Drag, switch and inspect in 3D.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Adrin Studio — back to top">
+      <span class="brand-mark" aria-hidden="true"><span>A</span></span>
+      <span class="brand-name">Adrin <span>Studio</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#bikes">Bikes</a>
+      <a href="#specs">Specs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#studio">Studio</a>
+    </nav>
+    <a class="header-cta" href="#bikes">Pick your ride <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h16M11 1.5 17.5 7 11 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Adrin Studio · Motocross Series 01</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line">Dirt<span class="dot">.</span></span>
+          <span class="line"><span class="outline">Air</span><span class="dot">.</span></span>
+          <span class="line accent-line">Glory<span class="dot">.</span></span>
+        </h1>
+        <p class="hero-lede">Three 250cc four-stroke motocross machines. One dark, dust-soaked stage. Drag the bike, pick your weapon and feel the gate drop.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#bikes">Meet the lineup <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h16M11 1.5 17.5 7 11 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="btn btn-ghost" href="#specs">See the numbers</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="stage" role="tabpanel" aria-labelledby="tab-yamaha">
+        <span class="stage-sun" aria-hidden="true"></span>
+        <canvas id="bike-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of the Yamaha YZ250F motocross bike. Drag to rotate. Use the left and right arrow keys to turn the bike.">
+          Your browser cannot show the 3D bike. The spec panel and gallery below still work.
+        </canvas>
+
+        <div class="stage-fallback" id="stageFallback" aria-hidden="true">
+          <p class="fallback-kicker">2D mode · WebGL is off</p>
+          <div class="fallback-art">
+            <svg viewBox="0 0 420 230" role="presentation">
+              <circle cx="105" cy="160" r="52" fill="none" stroke="currentColor" stroke-width="15" stroke-dasharray="11 6"/>
+              <circle cx="105" cy="160" r="27" fill="none" stroke="currentColor" stroke-width="5"/>
+              <circle cx="320" cy="158" r="55" fill="none" stroke="currentColor" stroke-width="15" stroke-dasharray="11 6"/>
+              <circle cx="320" cy="158" r="29" fill="none" stroke="currentColor" stroke-width="5"/>
+              <path d="M105 160 185 112 255 122 210 160 160 165 140 138 195 100M320 158 270 106 190 108M262 104l44-24 14 16M196 92l-34-10M288 80l22 14M236 128l62 14M222 119l-38 54M105 160l48-46" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M292 76c26 0 46 8 68 20l-44 8 18 12-36 2z" fill="currentColor"/>
+              <path d="M72 102c14-14 28-16 46-10l20 16-36 6-24 2z" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="fallback-name" id="fallbackName">Yamaha YZ250F</p>
+          <p class="fallback-note">3D is not available in this browser, so the bike shows as a graphic. Every bike and spec still works.</p>
+        </div>
+
+        <div class="stage-sideword" id="stageSideword" aria-hidden="true">YZ</div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <div class="stage-meta" aria-hidden="true">
+          <span class="stage-index" id="stageIndex">01 / 03</span>
+          <span class="stage-tag" id="stageTag">Blue · 4-Stroke</span>
+        </div>
+        <div class="stage-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Drag to rotate</span>
+        </div>
+
+        <div class="stage-spec" id="heroSpec">
+          <div class="stage-spec-top">
+            <div class="spec-title"><span class="spec-index" id="specIndex">01</span><span id="specBikeName">Yamaha YZ250F</span></div>
+            <div class="stage-controls">
+              <button class="round-btn" id="prevBike" type="button" aria-label="Previous bike"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M19 7H3M9 1.5 2.5 7 9 12.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>
+              <button class="round-btn" id="nextBike" type="button" aria-label="Next bike"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h16M11 1.5 17.5 7 11 12.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>
+              <button class="pill-btn" id="resetView" type="button" aria-label="Reset bike view">Reset</button>
+            </div>
+          </div>
+          <dl class="stage-spec-grid">
+            <div><dt>Engine</dt><dd id="specEngine">249 cc</dd></div>
+            <div><dt>Power</dt><dd id="specPower">38 hp est.</dd></div>
+            <div><dt>Weight</dt><dd id="specWeight">104 kg wet</dd></div>
+            <div><dt>Seat height</dt><dd id="specSeat">970 mm</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-tabs">
+        <div class="bike-tabs" role="tablist" aria-label="Choose a motocross bike">
+          <button class="bike-tab is-active" role="tab" id="tab-yamaha" aria-selected="true" aria-controls="stage" tabindex="0" data-bike="yamaha" style="--tab-accent:#3b8bff;--tab-rgb:59,139,255">
+            <span class="tab-num">01</span>
+            <span class="tab-name"><span class="tab-brand">Yamaha</span><span class="tab-model">YZ250F</span></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="bike-tab" role="tab" id="tab-ktm" aria-selected="false" aria-controls="stage" tabindex="-1" data-bike="ktm" style="--tab-accent:#ff7a1a;--tab-rgb:255,122,26">
+            <span class="tab-num">02</span>
+            <span class="tab-name"><span class="tab-brand">KTM</span><span class="tab-model">250 SX-F</span></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="bike-tab" role="tab" id="tab-kawasaki" aria-selected="false" aria-controls="stage" tabindex="-1" data-bike="kawasaki" style="--tab-accent:#a3e635;--tab-rgb:163,230,53">
+            <span class="tab-num">03</span>
+            <span class="tab-name"><span class="tab-brand">Kawasaki</span><span class="tab-model">KX250</span></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="hero-footnote">Stock-class 250 four-strokes <span aria-hidden="true">/</span> Built for the holeshot</p>
+      </div>
+    </section>
+
+    <!-- ============================== MARQUEE ============================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>250cc four-stroke</span><i class="star">✦</i>
+          <span>Built for the holeshot</span><i class="star">✦</i>
+          <span>Three bikes · one stage</span><i class="star">✦</i>
+          <span>Adrin Studio</span><i class="star">✦</i>
+          <span>Tonekabon, Iran</span><i class="star">✦</i>
+          <span>Dirt. Air. Glory.</span><i class="star">✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>250cc four-stroke</span><i class="star">✦</i>
+          <span>Built for the holeshot</span><i class="star">✦</i>
+          <span>Three bikes · one stage</span><i class="star">✦</i>
+          <span>Adrin Studio</span><i class="star">✦</i>
+          <span>Tonekabon, Iran</span><i class="star">✦</i>
+          <span>Dirt. Air. Glory.</span><i class="star">✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== LINEUP ============================== -->
+    <section class="section lineup" id="bikes" aria-labelledby="bikes-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 — The lineup</p>
+          <h2 class="section-title" id="bikes-title">Pick your <span class="outline">weapon.</span></h2>
+        </div>
+        <p class="section-aside">Three proven 250 four-strokes, each with its own temper. Tap a machine to spin it on the main stage.</p>
+      </div>
+
+      <div class="bike-grid">
+        <article class="bike-card reveal" data-bike-card="yamaha" style="--card-accent:#3b8bff;--card-rgb:59,139,255;--delay:0ms">
+          <div class="bike-card-media">
+            <span class="media-fallback" aria-hidden="true">YZ250F</span>
+            <span class="media-num" aria-hidden="true">01</span>
+            <span class="media-badge">Blue · 4-Stroke</span>
+            <img data-thumb="yamaha" alt="3D render of the blue Yamaha YZ250F motocross bike" width="800" height="540" decoding="async">
+          </div>
+          <div class="bike-card-body">
+            <p class="card-kicker">Yamaha · The class benchmark</p>
+            <h3 class="card-title">YZ250F</h3>
+            <p class="card-copy">The sharpest turn-in in the class. A broad mid-range, a slim chassis and KYB suspension that eats rough ground for breakfast.</p>
+            <dl class="card-stats">
+              <div><dt>Power</dt><dd>38<small>hp est.</small></dd></div>
+              <div><dt>Weight</dt><dd>104<small>kg wet</small></dd></div>
+              <div><dt>Seat</dt><dd>970<small>mm</small></dd></div>
+            </dl>
+            <button class="card-link" type="button" data-select-bike="yamaha" aria-label="Inspect the Yamaha YZ250F in 3D">Inspect in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+        </article>
+
+        <article class="bike-card reveal" data-bike-card="ktm" style="--card-accent:#ff7a1a;--card-rgb:255,122,26;--delay:110ms">
+          <div class="bike-card-media">
+            <span class="media-fallback" aria-hidden="true">250 SX-F</span>
+            <span class="media-num" aria-hidden="true">02</span>
+            <span class="media-badge">Orange · 4-Stroke</span>
+            <img data-thumb="ktm" alt="3D render of the orange KTM 250 SX-F motocross bike" width="800" height="540" decoding="async">
+          </div>
+          <div class="bike-card-body">
+            <p class="card-kicker">KTM · The lightweight scalpel</p>
+            <h3 class="card-title">250 SX-F</h3>
+            <p class="card-copy">Scalpel-sharp and seriously light. A chromoly frame, an air fork and a top-end that keeps pulling long after the others sign off.</p>
+            <dl class="card-stats">
+              <div><dt>Power</dt><dd>43<small>hp est.</small></dd></div>
+              <div><dt>Weight</dt><dd>101.5<small>kg dry</small></dd></div>
+              <div><dt>Seat</dt><dd>958<small>mm</small></dd></div>
+            </dl>
+            <button class="card-link" type="button" data-select-bike="ktm" aria-label="Inspect the KTM 250 SX-F in 3D">Inspect in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+        </article>
+
+        <article class="bike-card reveal" data-bike-card="kawasaki" style="--card-accent:#a3e635;--card-rgb:163,230,53;--delay:220ms">
+          <div class="bike-card-media">
+            <span class="media-fallback" aria-hidden="true">KX250</span>
+            <span class="media-num" aria-hidden="true">03</span>
+            <span class="media-badge">Lime · 4-Stroke</span>
+            <img data-thumb="kawasaki" alt="3D render of the lime green Kawasaki KX250 motocross bike" width="800" height="540" decoding="async">
+          </div>
+          <div class="bike-card-body">
+            <p class="card-kicker">Kawasaki · The rut hunter</p>
+            <h3 class="card-title">KX250</h3>
+            <p class="card-copy">Old-school bite with a modern edge. A planted front end, strong low-end pull and a perimeter frame that loves deep ruts.</p>
+            <dl class="card-stats">
+              <div><dt>Power</dt><dd>39<small>hp est.</small></dd></div>
+              <div><dt>Weight</dt><dd>105<small>kg dry</small></dd></div>
+              <div><dt>Seat</dt><dd>955<small>mm</small></dd></div>
+            </dl>
+            <button class="card-link" type="button" data-select-bike="kawasaki" aria-label="Inspect the Kawasaki KX250 in 3D">Inspect in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== SPECS ============================== -->
+    <section class="section specs" id="specs" aria-labelledby="specs-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>02 — The numbers</p>
+          <h2 class="section-title" id="specs-title">Paper <span class="outline">talking.</span></h2>
+        </div>
+        <p class="section-aside">Same class, different character. Compare the three machines side by side. The highlighted card is the bike on stage.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card reveal" data-bike-card="yamaha" style="--card-accent:#3b8bff;--card-rgb:59,139,255;--delay:0ms">
+          <div class="spec-card-head">
+            <div>
+              <p class="spec-card-kicker">01 / Yamaha</p>
+              <h3 class="spec-card-name">YZ250F</h3>
+            </div>
+            <p class="spec-card-power">38<small>hp est.</small></p>
+          </div>
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>Engine</dt><dd>249 cc · DOHC, 4 valves</dd></div>
+            <div class="spec-row"><dt>Weight</dt><dd>104 kg wet</dd></div>
+            <div class="spec-row"><dt>Seat height</dt><dd>970 mm</dd></div>
+            <div class="spec-row"><dt>Wheelbase</dt><dd>1,475 mm</dd></div>
+            <div class="spec-row"><dt>Front suspension</dt><dd>KYB 39 mm coil fork</dd></div>
+            <div class="spec-row"><dt>Tyres</dt><dd>80/100-21 · 110/90-19</dd></div>
+            <div class="spec-row"><dt>Frame</dt><dd>Bilateral beam aluminium</dd></div>
+            <div class="spec-row"><dt>Compression</dt><dd>13.8 : 1</dd></div>
+          </dl>
+        </article>
+
+        <article class="spec-card reveal" data-bike-card="ktm" style="--card-accent:#ff7a1a;--card-rgb:255,122,26;--delay:110ms">
+          <div class="spec-card-head">
+            <div>
+              <p class="spec-card-kicker">02 / KTM</p>
+              <h3 class="spec-card-name">250 SX-F</h3>
+            </div>
+            <p class="spec-card-power">43<small>hp est.</small></p>
+          </div>
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>Engine</dt><dd>249.9 cc · DOHC, 4 valves</dd></div>
+            <div class="spec-row"><dt>Weight</dt><dd>101.5 kg dry</dd></div>
+            <div class="spec-row"><dt>Seat height</dt><dd>958 mm</dd></div>
+            <div class="spec-row"><dt>Wheelbase</dt><dd>1,493 mm</dd></div>
+            <div class="spec-row"><dt>Front suspension</dt><dd>WP XACT 48 mm air fork</dd></div>
+            <div class="spec-row"><dt>Tyres</dt><dd>80/100-21 · 110/90-19</dd></div>
+            <div class="spec-row"><dt>Frame</dt><dd>Chromoly steel cradle</dd></div>
+            <div class="spec-row"><dt>Compression</dt><dd>14.5 : 1</dd></div>
+          </dl>
+        </article>
+
+        <article class="spec-card reveal" data-bike-card="kawasaki" style="--card-accent:#a3e635;--card-rgb:163,230,53;--delay:220ms">
+          <div class="spec-card-head">
+            <div>
+              <p class="spec-card-kicker">03 / Kawasaki</p>
+              <h3 class="spec-card-name">KX250</h3>
+            </div>
+            <p class="spec-card-power">39<small>hp est.</small></p>
+          </div>
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>Engine</dt><dd>249 cc · DOHC, 4 valves</dd></div>
+            <div class="spec-row"><dt>Weight</dt><dd>105 kg dry</dd></div>
+            <div class="spec-row"><dt>Seat height</dt><dd>955 mm</dd></div>
+            <div class="spec-row"><dt>Wheelbase</dt><dd>1,485 mm</dd></div>
+            <div class="spec-row"><dt>Front suspension</dt><dd>Showa 49 mm coil fork</dd></div>
+            <div class="spec-row"><dt>Tyres</dt><dd>80/100-21 · 110/90-19</dd></div>
+            <div class="spec-row"><dt>Frame</dt><dd>Aluminium perimeter</dd></div>
+            <div class="spec-row"><dt>Compression</dt><dd>14.1 : 1</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="spec-note">Approximate figures from manufacturer specifications and published tests. Power outputs are estimates and change with model year, fuel, weather and dyno. The 3D bikes are stylised illustrations, not engineering drawings.</p>
+    </section>
+
+    <!-- ============================== GALLERY ============================== -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 — The paddock</p>
+          <h2 class="section-title" id="gallery-title">Fresh from <span class="outline">the gate.</span></h2>
+        </div>
+        <p class="section-aside">Real renders from the 3D stage. Tap any bike to take it back to the spotlight.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <button class="gallery-tile tile-yamaha" type="button" data-select-bike="yamaha" style="--tile-accent:#3b8bff;--tile-rgb:59,139,255" aria-label="Yamaha YZ250F — inspect this bike in 3D">
+          <span class="tile-fallback" aria-hidden="true">YZ250F</span>
+          <img data-thumb="yamaha" alt="3D render of the Yamaha YZ250F on a dark background" width="800" height="540" decoding="async">
+          <span class="tile-shade" aria-hidden="true"></span>
+          <span class="tile-content">
+            <span><span class="tile-kicker">01 · Yamaha</span><span class="tile-name">YZ250F</span></span>
+            <span class="tile-cta" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </span>
+        </button>
+
+        <button class="gallery-tile tile-ktm" type="button" data-select-bike="ktm" style="--tile-accent:#ff7a1a;--tile-rgb:255,122,26" aria-label="KTM 250 SX-F — inspect this bike in 3D">
+          <span class="tile-fallback" aria-hidden="true">250 SX-F</span>
+          <img data-thumb="ktm" alt="3D render of the KTM 250 SX-F on a dark background" width="800" height="540" decoding="async">
+          <span class="tile-shade" aria-hidden="true"></span>
+          <span class="tile-content">
+            <span><span class="tile-kicker">02 · KTM</span><span class="tile-name">250 SX-F</span></span>
+            <span class="tile-cta" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </span>
+        </button>
+
+        <button class="gallery-tile tile-kawasaki" type="button" data-select-bike="kawasaki" style="--tile-accent:#a3e635;--tile-rgb:163,230,53" aria-label="Kawasaki KX250 — inspect this bike in 3D">
+          <span class="tile-fallback" aria-hidden="true">KX250</span>
+          <img data-thumb="kawasaki" alt="3D render of the Kawasaki KX250 on a dark background" width="800" height="540" decoding="async">
+          <span class="tile-shade" aria-hidden="true"></span>
+          <span class="tile-content">
+            <span><span class="tile-kicker">03 · Kawasaki</span><span class="tile-name">KX250</span></span>
+            <span class="tile-cta" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </span>
+        </button>
+
+        <aside class="gallery-stat reveal" aria-label="Paddock notes">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Paddock notes</p>
+            <p class="stat-big">250<span>cc</span></p>
+            <p class="stat-copy">Three machines. One class. Zero shortcuts.</p>
+          </div>
+          <ul class="stat-list">
+            <li><b>03</b><span>Bikes built live in WebGL, not stock photos</span></li>
+            <li><b>01</b><span>Stage with dirt, dust, floodlights and mountains</span></li>
+            <li><b>∞</b><span>Drag rotations. Pick any angle you like</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== STUDIO ============================== -->
+    <section class="section studio" id="studio" aria-labelledby="studio-title">
+      <div class="studio-panel reveal">
+        <div class="studio-main">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Adrin Studio · Tonekabon, Iran</p>
+          <h2 class="section-title studio-title" id="studio-title">Designed to<br><span class="outline">hit different.</span></h2>
+          <p class="studio-copy">This is a concept build: a dark, cinematic home for motocross culture, made to show what a strong idea and a fast web page can do together. Real bikes, real specs, zero template feeling.</p>
+          <a class="btn btn-primary" href="#top">Back to the gate <svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 19V2M1.5 8 7 1.5 12.5 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </div>
+        <div class="studio-side">
+          <div>
+            <p class="person-role">Designer &amp; builder</p>
+            <p class="person-name">Adrin Gholami</p>
+            <p class="studio-loc">Web designer · Tonekabon, Mazandaran, Iran</p>
+          </div>
+          <dl class="studio-facts">
+            <div><dt>Project</dt><dd>Motocross Series 01</dd></div>
+            <div><dt>Build</dt><dd>3D concept · single page</dd></div>
+            <div><dt>Stack</dt><dd>HTML · CSS · three.js</dd></div>
+            <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span>Open for selected work</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><span>A</span></span>
+      <span>Adrin Studio</span>
+    </div>
+    <p class="footer-note">Concept, design and 3D build by Adrin Gholami · Tonekabon, Iran · <span id="footerYear">2026</span></p>
+    <a class="footer-top" href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="live-region sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <style>
+      .stage-fallback{display:flex!important;position:absolute;inset:0;z-index:2}
+      #bike-canvas,.stage-hint,.stage-sideword,.stage-controls{display:none!important}
+      .reveal{opacity:1!important;transform:none!important}
+    </style>
+    <p class="noscript-note">JavaScript is off. The spec cards, lineup and gallery text still work. Turn JavaScript on to see the 3D bikes.</p>
+  </noscript>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
